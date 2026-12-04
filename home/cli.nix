@@ -57,5 +57,6 @@
     wikiman
     ansible
     ansible-lint
+    pre-commit
   ];
 }

@@ -10,4 +10,3 @@ output "Dell Inc. DELL S2721DGF G52TR83" {
   position x=1504 y=43
   focus-at-startup
 }
-
