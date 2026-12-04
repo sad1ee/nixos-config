@@ -84,7 +84,10 @@
 
   programs.thunderbird = {
     enable = true;
-    languagePacks = ["en-US" "de"];
+    languagePacks = [
+      "en-US"
+      "de"
+    ];
 
     policies = {
       # Feature Disabling
@@ -127,7 +130,12 @@
       search.privateDefault = "ddg";
       search.force = true;
       accountsOrder = ["mailbox"];
-      calendarAccountsOrder = ["mailbox_kalender" "mailbox_social" "mailbox_block" "mailbox_geburtstage"];
+      calendarAccountsOrder = [
+        "mailbox_kalender"
+        "mailbox_social"
+        "mailbox_block"
+        "mailbox_geburtstage"
+      ];
     };
   };
 }

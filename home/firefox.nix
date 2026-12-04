@@ -1,7 +1,10 @@
 {config, ...}: {
   programs.firefox = {
     enable = true;
-    languagePacks = ["en-US" "de"];
+    languagePacks = [
+      "en-US"
+      "de"
+    ];
 
     policies = {
       # Feature Disabling

@@ -42,9 +42,16 @@
         obsidian = {
           label = "Obsidian";
           id = "s9nnr-paboe";
-          devices = ["homeserver" "pixel9a"];
+          devices = [
+            "homeserver"
+            "pixel9a"
+          ];
           path = "${config.home.homeDirectory}/sync/obsidian";
-          ignorePatterns = ["**/.workspace.json" "**/workspace-mobile.json" "**/workspaces.json"];
+          ignorePatterns = [
+            "**/.workspace.json"
+            "**/workspace-mobile.json"
+            "**/workspaces.json"
+          ];
           versioning.type = "trashcan";
           versioning.params.keep = "10";
         };

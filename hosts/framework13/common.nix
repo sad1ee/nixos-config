@@ -7,7 +7,10 @@
 
   # Allow unbased pkgs and activate flakes
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Basic System
   boot.loader.systemd-boot = {
@@ -48,7 +51,11 @@
   };
   services.displayManager.noctalia-greeter = {
     enable = true;
-    settings = {keyboard = {layout = "de";};};
+    settings = {
+      keyboard = {
+        layout = "de";
+      };
+    };
   };
   services.fwupd.enable = true;
   services.power-profiles-daemon.enable = true;

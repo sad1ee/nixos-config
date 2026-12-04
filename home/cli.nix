@@ -43,7 +43,9 @@
       configFile = "${config.home.homeDirectory}/.config/oh-my-posh/config.toml";
     };
     bat.enable = true;
-    bat.config = {theme = "noctalia";};
+    bat.config = {
+      theme = "noctalia";
+    };
     zoxide = {
       enable = true;
       enableZshIntegration = true;
@@ -51,7 +53,7 @@
   };
 
   home.packages = with pkgs; [
-    pinentry-tty #rbw
+    pinentry-tty # rbw
     wikiman
     ansible
     ansible-lint
