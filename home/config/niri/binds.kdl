@@ -1,0 +1,124 @@
+binds {
+  // === System ===
+  Mod+Tab hotkey-overlay-title=null {
+    toggle-overview; }
+  Mod+Ssharp hotkey-overlay-title=null {
+    show-hotkey-overlay; }
+  Mod+Backspace hotkey-overlay-title=null {
+    spawn-sh "noctalia msg session lock"; }
+  Alt+Tab hotkey-overlay-title=null {
+    spawn-sh "noctalia msg window-switcher"; }
+  Print hotkey-overlay-title=null {
+    spawn-sh "noctalia msg screenshot-region"; }
+
+  // === Application Launchers ===
+  Mod+A hotkey-overlay-title="Open Launcher" {
+    spawn-sh "noctalia msg panel-toggle launcher"; }
+  Mod+S hotkey-overlay-title="Open Control Center" {
+    spawn-sh "noctalia msg panel-toggle control-center"; }
+  Mod+Comma hotkey-overlay-title="Open Noctalia Settings" {
+    spawn-sh "noctalia msg settings-toggle"; }
+  Mod+V hotkey-overlay-title="Open Clipboard" {
+    spawn-sh "noctalia msg panel-toggle clipboard"; }
+
+  Mod+Return hotkey-overlay-title="Open Terminal" {
+    spawn "kitty"; }
+  Mod+B hotkey-overlay-title="Open Browser" {
+    spawn "firefox"; }
+  Mod+N hotkey-overlay-title="Open Obsidian" {
+    spawn "obsidian"; }
+  Mod+M hotkey-overlay-title="Open Thunderbird" {
+    spawn "thunderbird"; }
+  Mod+E hotkey-overlay-title="Open Files" {
+    spawn "nautilus"; }
+
+  // === Media ===
+  Mod+Ctrl+J allow-when-locked=true hotkey-overlay-title="Media Previous" {
+    spawn-sh "noctalia msg media previous"; }
+  Mod+Ctrl+L allow-when-locked=true hotkey-overlay-title="Media Next" {
+    spawn-sh "noctalia msg media next"; }
+  Mod+Ctrl+K allow-when-locked=true hotkey-overlay-title="Media Toggle" {
+    spawn-sh "noctalia msg media toggle"; }
+
+  // === Audio Controls ===
+  XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title=null hotkey-overlay-title=null {
+    spawn "noctalia" "msg" "volume-up"; }
+  XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title=null {
+    spawn "noctalia" "msg" "volume-down"; }
+  XF86AudioMute allow-when-locked=true hotkey-overlay-title=null {
+    spawn "noctalia" "msg" "volume-mute"; }
+
+  // === Brightness Controls ===
+  XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null {
+    spawn "noctalia" "msg" "brightness-up"; }
+  XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null {
+    spawn "noctalia" "msg" "brightness-down"; }
+
+  // === Window Management ===
+  Mod+Q repeat=false hotkey-overlay-title=null {
+    close-window; }
+  Mod+F hotkey-overlay-title="Toggle Column maximize" {
+    maximize-column; }
+  Mod+T hotkey-overlay-title="Toggle Window Float" {
+    toggle-window-floating; }
+  Mod+W hotkey-overlay-title="Toggle Tabbed Mode" {
+    toggle-column-tabbed-display; }
+  Mod+R hotkey-overlay-title="Toggle Column Width" {
+    switch-preset-column-width; }
+  Mod+U hotkey-overlay-title="Consume/Expel Window to the Left" {
+    consume-or-expel-window-left; }
+  Mod+I hotkey-overlay-title="Consume/Expel Window to the Right" {
+    consume-or-expel-window-right; }
+
+  // === Focus & Workspace Navigation ===
+  Mod+H hotkey-overlay-title=null {
+    focus-column-left; }
+  Mod+J hotkey-overlay-title=null {
+    focus-window-or-workspace-down; }
+  Mod+K hotkey-overlay-title=null {
+    focus-window-or-workspace-up; }
+  Mod+L hotkey-overlay-title=null {
+    focus-column-right; }
+
+  // === Window & Workspace Movement ===
+  Mod+Shift+H hotkey-overlay-title=null {
+    move-column-left; }
+  Mod+Shift+J hotkey-overlay-title=null {
+    move-window-down-or-to-workspace-down; }
+  Mod+Shift+K hotkey-overlay-title=null {
+    move-window-up-or-to-workspace-up; }
+  Mod+Shift+L hotkey-overlay-title=null {
+    move-column-right; }
+
+  // === Mouse Wheel Navigation ===
+  Mod+WheelScrollDown cooldown-ms=150 hotkey-overlay-title=null {
+    focus-workspace-down; }
+  Mod+WheelScrollUp cooldown-ms=150 hotkey-overlay-title=null {
+    focus-workspace-up; }
+  Mod+Shift+WheelScrollDown cooldown-ms=150 hotkey-overlay-title=null {
+    focus-column-right; }
+  Mod+Shift+WheelScrollUp cooldown-ms=150 hotkey-overlay-title=null {
+    focus-column-left; }
+
+  // === Numbered Workspaces ===
+  Mod+1 { focus-workspace 1; }
+  Mod+2 { focus-workspace 2; }
+  Mod+3 { focus-workspace 3; }
+  Mod+4 { focus-workspace 4; }
+  Mod+5 { focus-workspace 5; }
+  Mod+6 { focus-workspace 6; }
+  Mod+7 { focus-workspace 7; }
+  Mod+8 { focus-workspace 8; }
+  Mod+9 { focus-workspace 9; }
+
+  // === Move to Numbered Workspaces ===
+  Mod+Shift+1 { move-column-to-workspace 1; }
+  Mod+Shift+2 { move-column-to-workspace 2; }
+  Mod+Shift+3 { move-column-to-workspace 3; }
+  Mod+Shift+4 { move-column-to-workspace 4; }
+  Mod+Shift+5 { move-column-to-workspace 5; }
+  Mod+Shift+6 { move-column-to-workspace 6; }
+  Mod+Shift+7 { move-column-to-workspace 7; }
+  Mod+Shift+8 { move-column-to-workspace 8; }
+  Mod+Shift+9 { move-column-to-workspace 9; }
+}

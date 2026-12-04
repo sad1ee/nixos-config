@@ -1,0 +1,47 @@
+// match app-id="org.gnome.Nautilus"
+window-rule {
+  block-out-from "screen-capture"
+  // block-out-from "screencast"
+
+  match app-id="bitwarden"
+}
+
+window-rule {
+  open-on-workspace "1"
+  open-maximized true
+
+  match app-id="firefox"
+  match app-id="md.obsidian.Obsidian"
+}
+
+window-rule {
+  open-on-workspace "2"
+
+  match app-id="kitty"
+}
+
+window-rule {
+  open-on-workspace "3"
+
+  match app-id="vesktop"
+  match app-id="thunderbird"
+}
+
+window-rule {
+  open-floating true
+
+  match app-id="dev.noctalia.Noctalia"
+  match app-id=r#"^xdg-desktop-portal$"#
+}
+
+// General
+window-rule {
+  geometry-corner-radius 12
+  clip-to-geometry true
+  tiled-state true
+  draw-border-with-background false
+  background-effect {
+    blur true
+    xray false
+  }
+}

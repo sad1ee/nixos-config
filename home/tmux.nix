@@ -1,0 +1,80 @@
+{
+  config,
+  pkgs,
+  ...
+}: {
+  programs.tmux = {
+    enable = true;
+    plugins = with pkgs; [
+      {
+        plugin = tmuxPlugins.rose-pine;
+        extraConfig = ''
+          set -g @rose_pine_variant 'moon'
+          set -g @rose_pine_disable_active_window_menu 'on'
+          set -g @rose_pine_status_left_prepend_section '#{tmux_mode_indicator}'
+        '';
+      }
+      {
+        plugin = tmuxPlugins.mode-indicator;
+      }
+    ];
+    extraConfig = ''
+      # ****** General *******
+      set -g default-terminal "screen-256color"
+      set -a terminal-features "$TERM:RGB"
+      set -g mouse on
+      set -g set-clipboard on
+      set -g detach-on-destroy off
+      set -g base-index 1
+      set -g pane-base-index 1
+      set -g renumber-windows on
+      set -s escape-time 0
+      set -g history-limit 50000
+      set -g display-time 4000
+      set -g status-interval 5
+      set -g status-keys emacs
+      set -g focus-events on
+      set -g aggressive-resize on
+      set -g mode-keys vi
+      set-hook -g -w pane-focus-in "set-option -Fw pane-border-status '#{?#{e|>:#{window_panes},1},top,off}'; set-option -g pane-border-format '#[bold]#{pane_current_command}#[default]'"
+
+      set -g allow-passthrough on
+      set -ga update-environment TERM
+      set -ga update-environment TERM_PROGRAM
+
+      # ****** Bindings ******
+      unbind C-b
+      set -g prefix M-Space
+      bind M-Space send-prefix
+      bind Space last-window
+
+      bind -r h   select-pane -L
+      bind -r j   select-pane -D
+      bind -r k   select-pane -U
+      bind -r l   select-pane -R
+
+      # bind -r "<" swap-window -d -t -1
+      # bind -r ">" swap-window -d -t +1
+
+      bind -r H resize-pane -L 5
+      bind -r J resize-pane -D 5
+      bind -r K resize-pane -U 5
+      bind -r L resize-pane -R 5
+
+      bind "_"  split-window -h -c "#{pane_current_path}"
+      bind "-"  split-window -v -c "#{pane_current_path}"
+
+      bind "c"  new-window -c "#{pane_current_path}"
+
+      bind y copy-mode
+      bind P paste-buffer
+      bind -T copy-mode-vi v send-keys -X begin-selection
+      bind -T copy-mode-vi V send-keys -X begin-selection \; send-keys -X select-line
+      bind -T copy-mode-vi C-v send-keys -X begin-selection \; send-keys -X rectangle-toggle
+      bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+      bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-pipe-and-cancel
+
+      source-file ${config.home.homeDirectory}/.config/tmux/themes/noctalia.conf
+    '';
+  };
+}

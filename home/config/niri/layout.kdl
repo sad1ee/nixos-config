@@ -1,0 +1,46 @@
+layout {
+  gaps 8
+  struts {
+    left -6
+    right -6
+    top -6
+    bottom -6
+  }
+
+  background-color "transparent"
+
+  preset-column-widths {
+    proportion 0.3333
+    proportion 0.5
+    proportion 0.6667
+  }
+
+  default-column-width { proportion 0.5; }
+
+  focus-ring {
+    on
+    width 1
+  }
+
+  border {
+    on
+    width 1
+  }
+
+  shadow {
+    on
+    softness 30
+    spread 5
+    offset x=2 y=2
+    draw-behind-window false
+  }
+
+  tab-indicator {
+    on
+    place-within-column
+  }
+
+  insert-hint {
+    on
+  }
+}

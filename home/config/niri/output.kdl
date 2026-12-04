@@ -1,0 +1,13 @@
+output "BOE 0x0BCA Unknown" {
+  mode "2256x1504@59.999"
+  scale 1.5
+  position x=0 y=0
+}
+
+output "Dell Inc. DELL S2721DGF G52TR83" {
+  mode "2560x1440@143.912"
+  scale 1.5
+  position x=1504 y=43
+  focus-at-startup
+}
+

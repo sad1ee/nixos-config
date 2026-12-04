@@ -1,0 +1,78 @@
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+workspace "7"
+workspace "8"
+workspace "9"
+
+gestures {
+  hot-corners {
+    off
+  }
+}
+
+overview {
+  workspace-shadow {
+    off
+  }
+}
+
+recent-windows {
+  off
+}
+
+cursor {
+  hide-when-typing
+  hide-after-inactive-ms 10000
+}
+
+clipboard {
+  disable-primary
+}
+
+hotkey-overlay {
+  skip-at-startup
+  hide-not-bound
+}
+
+// environment {
+//   XDG_CURRENT_DESKTOP "niri"
+//   QT_QPA_PLATFORMTHEME "qt6ct"
+// }
+
+prefer-no-csd
+
+screenshot-path null
+
+config-notification {
+  disable-failed
+}
+
+debug {
+  honor-xdg-activation-with-invalid-serial
+  // preview-render "screen-capture"
+}
+
+blur {
+  passes 2        // more passes = stronger blur (default: 3)
+  offset 3.0      // sample distance per pass (default: 3.0)
+  noise 0.03      // grain overlay (default: 0.02)
+  saturation 1.0  // color saturation boost (default: 1.5)
+}
+
+include "input.kdl"
+include "output.kdl"
+include "layout.kdl"
+include "binds.kdl"
+include "layerrule.kdl"
+include "windowrule.kdl"
+include "animations.kdl"
+
+spawn-at-startup "noctalia"
+
+include "noctalia.kdl"
+
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "1"

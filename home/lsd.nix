@@ -1,0 +1,21 @@
+{
+  programs.lsd = {
+    enable = true;
+    enableZshIntegration = false;
+    settings = {
+      blocks = [
+        "name"
+        "permission"
+        "user"
+        "group"
+        "size"
+        "date"
+      ];
+      date = "+%Y-%m-%d %H:%M";
+      sorting.dir-grouping = "first";
+      total-size = false;
+      header = false;
+      recursion.enabled = false;
+    };
+  };
+}
